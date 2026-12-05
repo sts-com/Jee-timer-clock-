@@ -33,10 +33,11 @@
       flex-direction: column;
       height: 100dvh;
       width: 100%;
-      padding: 8px 12px 16px 12px;
+      padding: 8px 14px 14px 14px;
       justify-content: space-between;
     }
 
+    /* Portrait: Giant Stacked Digits */
     .clock-display {
       flex: 1;
       display: flex;
@@ -49,6 +50,7 @@
       color: #bdbdbd;
       letter-spacing: -2px;
       cursor: pointer;
+      gap: 0;
     }
 
     .digit-row {
@@ -57,13 +59,31 @@
       width: 100%;
     }
 
+    /* Landscape / Horizontal Mode */
+    @media (orientation: landscape) {
+      .app-container {
+        padding: 6px 18px 10px 18px;
+      }
+
+      .clock-display {
+        flex-direction: row;
+        gap: 28px;
+        line-height: 1;
+      }
+
+      .digit-row {
+        width: auto;
+        font-size: min(36vw, 62vh);
+      }
+    }
+
     .bottom-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      height: 54px;
-      padding-top: 6px;
+      height: 50px;
+      padding-top: 4px;
     }
 
     .pill-btn {
@@ -71,7 +91,7 @@
       border: 2px solid #e0e0e0;
       color: #e0e0e0;
       border-radius: 999px;
-      height: 44px;
+      height: 42px;
       padding: 0 18px;
       font-size: 14px;
       font-weight: 600;
@@ -512,10 +532,9 @@
       closeModals();
     });
 
-    // Cache files on install so it runs 100% offline with 0 data usage
     if ('serviceWorker' in navigator) {
       const swCode = `
-        const CACHE_NAME = 'jee-focus-v1';
+        const CACHE_NAME = 'jee-focus-v2';
         const ASSETS = ['./', './index.html', './manifest.json', './logo.png'];
 
         self.addEventListener('install', event => {
