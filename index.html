@@ -10,9 +10,6 @@
   <link rel="apple-touch-icon" href="logo.png" />
   <link rel="manifest" href="manifest.json" />
   <title>JEE Focus Clock</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
@@ -27,7 +24,7 @@
       width: 100%;
       background-color: #000000;
       color: #bdbdbd;
-      font-family: 'Roboto', sans-serif;
+      font-family: system-ui, -apple-system, Roboto, Arial, sans-serif;
       overflow: hidden;
     }
 
@@ -40,16 +37,15 @@
       justify-content: space-between;
     }
 
-    /* Giant Stacked Digits */
     .clock-display {
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      line-height: 0.86;
-      font-family: 'Oswald', sans-serif;
-      font-weight: 600;
+      line-height: 0.88;
+      font-family: Impact, 'Arial Narrow', system-ui, sans-serif;
+      font-weight: 700;
       color: #bdbdbd;
       letter-spacing: -2px;
       cursor: pointer;
@@ -61,7 +57,6 @@
       width: 100%;
     }
 
-    /* Bottom Controls Bar */
     .bottom-bar {
       display: flex;
       align-items: center;
@@ -79,7 +74,7 @@
       height: 44px;
       padding: 0 18px;
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 600;
       letter-spacing: 0.8px;
       text-transform: uppercase;
       cursor: pointer;
@@ -102,7 +97,7 @@
 
     .tenths {
       font-size: 28px;
-      font-weight: 400;
+      font-weight: 500;
       color: #e0e0e0;
       min-width: 34px;
       text-align: center;
@@ -127,7 +122,6 @@
       fill: #ffffff;
     }
 
-    /* Modals (Settings & Mode Menu) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -155,7 +149,7 @@
 
     .modal-title {
       font-size: 18px;
-      font-weight: 500;
+      font-weight: 600;
       margin-bottom: 16px;
       color: #ffffff;
     }
@@ -242,26 +236,22 @@
   <div class="status-badge" id="modeBadge">STOPWATCH</div>
 
   <div class="app-container">
-    <!-- Giant Stacked Numbers -->
     <div class="clock-display" id="clockArea" title="Tap to Start/Pause">
       <div class="digit-row" id="topDigits">00</div>
       <div class="digit-row" id="bottomDigits">00</div>
     </div>
 
-    <!-- Bottom Bar -->
     <div class="bottom-bar">
       <button class="pill-btn" id="startBtn">START</button>
       <button class="pill-btn" id="delayBtn">DELAY</button>
       <div class="tenths" id="tenthsDisplay">.0</div>
 
-      <!-- Gear Icon (Settings / Timer Input) -->
       <button class="icon-btn" id="settingsBtn" aria-label="Settings">
         <svg viewBox="0 0 24 24">
           <path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/>
         </svg>
       </button>
 
-      <!-- Hamburger Menu Icon (Switch Mode) -->
       <button class="icon-btn" id="menuBtn" aria-label="Menu">
         <svg viewBox="0 0 24 24">
           <path d="M3 6h18v2.5H3V6zm0 4.75h18v2.5H3v-2.5zm0 4.75h18V18H3v-2.5z"/>
@@ -270,7 +260,6 @@
     </div>
   </div>
 
-  <!-- Mode Switch Modal (Hamburger) -->
   <div class="modal-backdrop" id="menuModal">
     <div class="modal-card">
       <div class="modal-title">Select Mode</div>
@@ -288,7 +277,6 @@
     </div>
   </div>
 
-  <!-- Settings Modal (Gear) -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal-card">
       <div class="modal-title">Timer & Delay Settings</div>
@@ -524,10 +512,30 @@
       closeModals();
     });
 
+    // Cache files on install so it runs 100% offline with 0 data usage
     if ('serviceWorker' in navigator) {
       const swCode = `
-        self.addEventListener('fetch', e => {
-          e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+        const CACHE_NAME = 'jee-focus-v1';
+        const ASSETS = ['./', './index.html', './manifest.json', './logo.png'];
+
+        self.addEventListener('install', event => {
+          event.waitUntil(
+            caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+          );
+        });
+
+        self.addEventListener('activate', event => {
+          event.waitUntil(
+            caches.keys().then(keys =>
+              Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
+            ).then(() => self.clients.claim())
+          );
+        });
+
+        self.addEventListener('fetch', event => {
+          event.respondWith(
+            caches.match(event.request).then(cached => cached || fetch(event.request))
+          );
         });
       `;
       const blob = new Blob([swCode], { type: 'application/javascript' });
